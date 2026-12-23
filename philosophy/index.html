@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f4ed">
+  <title>Philosophy — Yuan (Zack) Xu</title>
+  <link rel="icon" href="../assets/workbench/initial.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="philosophy.css">
+  <script defer src="collection.js"></script>
+  <script defer src="galaxy.js"></script>
+</head>
+<body>
+  <div id="paper" aria-hidden="true"></div>
+  <canvas id="sky" aria-hidden="true"></canvas>
+
+  <main id="shelf">
+    <header class="bar">
+      <a href="../index.html" aria-label="Zack Xu, home"><img src="../assets/workbench/signature.svg" width="126" height="49" alt=""></a>
+      <a class="back" href="../index.html"><span aria-hidden="true">←</span> Portfolio</a>
+    </header>
+    <h1>Philosophy</h1>
+    <div class="tools" role="group" aria-label="Find essays">
+      <div class="picker">
+        <button id="sort" class="toggle" aria-expanded="false" aria-controls="order">Sort by</button>
+        <div class="panel" id="order" role="group" aria-labelledby="sort" hidden>
+          <button data-order="newest" aria-pressed="true">Newest first</button>
+          <button data-order="oldest" aria-pressed="false">Oldest first</button>
+          <button data-order="title" aria-pressed="false">Title A–Z</button>
+        </div>
+      </div>
+      <div class="search" role="search">
+        <button id="find" aria-label="Search essays" aria-expanded="false" aria-controls="field">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7.25"/><path d="m15.5 15.5 6 6"/></svg>
+        </button>
+        <div id="field" hidden>
+          <input id="query" type="search" placeholder="Search essays" aria-label="Search essays" autocomplete="off">
+          <button id="dismiss" aria-label="Clear and close search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="picker">
+        <button id="keywords" class="toggle" aria-expanded="false" aria-controls="topics">Keywords</button>
+        <div class="panel" id="topics" role="group" aria-labelledby="keywords" hidden>
+          <div id="choices"></div>
+          <div class="selection">
+            <span id="count">0 selected</span>
+            <button id="clear" disabled>Clear all</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="collection">
+      <a id="open" href="#my-role-in-a-world-of-ai" data-article="essay"
+         data-topics="AI,Automation,CAD,Curiosity,Design,Engineering,Learning,Model collapse,Robotics,Work">
+        <div class="entry">
+          <h2>My Role in a World of AI</h2>
+          <p>If AI can do the work I spent three and a half years learning, what do I still want to learn?</p>
+          <span class="read">Read essay <span aria-hidden="true">→</span></span>
+        </div>
+        <div id="orbit" aria-hidden="true"></div>
+      </a>
+    </div>
+    <div id="empty" hidden>
+      <p>No essays found</p>
+      <button id="reset">Clear filters</button>
+    </div>
+    <span id="results" role="status"></span>
+  </main>
+
+  <article id="essay" hidden>
+    <header class="bar">
+      <a class="back" href="./"><span aria-hidden="true">←</span> Philosophy</a>
+    </header>
+    <div class="hero" id="my-role-in-a-world-of-ai">
+      <h1 tabindex="-1">My Role in a<br>World of AI</h1>
+      <p>Yuan Xu</p>
+      <a class="begin" href="#reading"><span aria-hidden="true">↓</span> Begin reading</a>
+    </div>
+    <div class="pages">
+      <div id="reading" tabindex="-1">
+        <p class="lead">I thought I had a pretty good idea of what AI couldn’t do. It took about six months for me to be wrong.</p>
+        <h2 class="emphasis">Speed</h2>
+        <p>Earlier in 2026, I was trying to automate an office task. I needed to fill out a form in a program that had no API and no MCP server. The AI agent had to go through the same graphical interface I used when I did it myself.</p>
+        <p>I got the agent to work. But what I’d built was very specific to that one program to avoid extensive thinking. If I gave the model time to think through each step, it was slow. If I tried to make it fast while adaptable, it made mistakes.</p>
+        <p>I thought to get a general agent working for graphical interfaces would need a new architecture. Looking at how I interact with my computer: When I move my mouse, I don’t think through every little correction. If I want to open a new tab, I don’t stop to figure out which button to click. I stop to think about things that are difficult, different from everyday GUI navigations. I thought an AI would have to know when to switch between those two modes of thinking.</p>
+
+        <h2 class="emphasis">Accuracy</h2>
+        <p>In college, I spent a lot of time learning with large language models and testing what they could do. For the most part, I had trouble getting them to reason about the spatial relationships that come up in physics and engineering.</p>
+        <p>Once, I took a picture of a KiCAD diagram with unusual operational amplifier circuit. It mistook my design for a standard non-inverting amplifier. When these mistakes happen, I thought that even if it got much better and answered correctly 95% of the time, I still wasn’t sure I could rely on it.</p>
+        <details>
+          <summary>Why that last 5% mattered</summary>
+          <p>Say I automate 95% of the task. If I have to sit there and watch for the 5% that goes wrong, I still can’t go do something else. The difference between 95% and 100% is whether I can leave my desk and trust it to complete the task with no mistakes.</p>
+        </details>
+
+        <h2 class="emphasis">Speed – Solved for me</h2>
+        <p>In December, about half a year later, OpenAI released <a href="https://openai.com/index/meet-skydive/">Skydive</a>. What surprised me was how quickly it could plan its next move and act on it. It felt about as fast as using the computer myself. I’d expected it to take much longer to get both speed and intelligence in the same agent.</p>
+
+        <h2 class="emphasis">Accuracy – Much improved</h2>
+        <p>With a few tweaks, the designs I get from <a href="https://openai.com/index/introducing-gpt-6-3-astra/">GPT-6.3 Astra</a> meet my standards. It also found and made a few improvements to the reduced-order model of a robot I’m working on in my lab.</p>
+        <p>I’ve come to trust agents with some tasks that would take me about an hour to do myself.</p>
+
+        <p class="question">So what’s my role in the world of AI? What do I want to do with my life?</p>
+
+        <h2 id="learning" tabindex="-1">What do I still want to learn?</h2>
+        <p>My first answer was practical. I should keep learning whatever AI can’t do yet. But what if I run out of things only I can do?</p>
+        <p id="roadster-chassis" tabindex="-1">Over Christmas break, I spent three days designing the lower chassis of my Flying Roadster with an AI agent. I’d prompt the agent, test the design and suggest a change. We went through that cycle until the design worked. I felt like I’d spent three days brainstorming. I found studying for my orbital mechanics finals much more rewarding.</p>
+        <p><span class="curiosity">I still want to learn. I’m curious, and I enjoy making things.</span> What worries me is how I’d live without that sense of purpose.</p>
+        <p>Suppose AI could do everything a mechanical engineer can do, right down to machining the parts. I’d still make things for fun. Engineering might become one of my hobbies.</p>
+        <p>Without studying mechanical engineering and using AI to help me learn it, I doubt I’d even be asking these questions. Perhaps what I’ve gotten out of my education is a change in <em>what I care to ask</em>. Some of those questions took shape while I was struggling through problems on my own.</p>
+        <dl class="design-questions" id="design-questions" tabindex="-1">
+          <dt>Right out of high school</dt>
+          <dd>Does it meet the specifications? Does it work reliably?</dd>
+          <dt>When I design a product now</dt>
+          <dd>What’s someone’s first impression when they see it? Can they figure out how to use it? How does it feel in their hands?</dd>
+          <dd>What does the finite element analysis predict? What have we learned from reliability testing? Which parts might fail from fatigue? How long will it last, and how will someone maintain it?</dd>
+        </dl>
+        <p>I’m not sure whether the questions I ask will still make a difference if AI can do everything. I hope they will.</p>
+
+        <h2>My Value</h2>
+        <p>I think a point of view formed over years of experience will matter.</p>
+        <p>Imagine you’re a controls engineer working out the trajectory of a robot arm. You can ask AI for any control policy you want. It gives you two paths. Both take the same time, reach the same target just as accurately and meet the same safety limits.</p>
+        <p>One path swings toward the operator’s face before turning away.</p>
+        <p>Which would you choose? How would you find out which one the operator would rather work beside every day?</p>
+        <p>I worry that if we all ask similar models for advice, our decisions will drift toward the same answer. In <a href="https://kieranbrowne.com/research/you-cant-ask-an-llm-to-be-more-random/">one experiment</a>, GPT-4o picked seven 92 times out of 100 when asked for a random number between one and ten.</p>
+        <p>That’s a small example. What I wonder about is the question we give the model in the first place. If every team asks for the fastest trajectory, who thinks to ask what it feels like to stand next to the arm?</p>
+
+        <details>
+          <summary>Thought experiment</summary>
+          <p>Imagine 200 investment firms feeding similar information into similar models. For months, the models have recommended holding the same stock. Then all 200 receive the same piece of bad news and decide to sell at once.</p>
+          <p>What looks like the best decision for each firm in isolation could send the price tumbling when they all act together.</p>
+        </details>
+        <details>
+          <summary>How is model collapse different?</summary>
+          <p>The firms in my example make similar decisions at the same moment. <a href="https://www.nature.com/articles/s41586-024-07566-y">Model collapse</a> concerns what gets lost across generations of training. When each generation’s output replaces the original training data, rare patterns can disappear.</p>
+          <p>In <a href="https://arxiv.org/abs/2404.01413">another study</a>, researchers kept the original data and added the generated examples. They avoided collapse in those experiments.</p>
+        </details>
+
+        <p>I don’t know why I’d assume AI can never come up with something unique. I’ve already been wrong about what it can do. Only time can tell.</p>
+
+        <section class="futures" aria-labelledby="what-if">
+          <h2 id="what-if">What if?</h2>
+          <div class="fork">
+            <button type="button" aria-controls="building" aria-expanded="false" aria-describedby="forecast">
+              <svg viewBox="0 0 160 100" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M160 0 C160 68 0 32 0 100"/>
+              </svg>
+              <span class="odds">80%</span>
+              <span class="star" aria-hidden="true"></span>
+              <span class="path-label">Path 1</span>
+            </button>
+            <button type="button" aria-controls="exploring" aria-expanded="false" aria-describedby="forecast">
+              <svg viewBox="0 0 160 100" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M160 0 C160 68 0 32 0 100"/>
+              </svg>
+              <span class="odds">20%</span>
+              <span class="star" aria-hidden="true"></span>
+              <span class="path-label">Path 2</span>
+            </button>
+          </div>
+          <div class="outcome" id="building" hidden>
+            <h3>What if my involvement still makes the work better?</h3>
+            <p>I’ll keep building. If working with AI lets me improve a design, a simulation or a control algorithm beyond what AI could do alone, I want to keep working on projects I care about.</p>
+          </div>
+          <div class="outcome" id="exploring" hidden>
+            <h3>What if AI does just as well without me?</h3>
+            <p>If I can simply ask for something that suits me and get a result just as good as one I’d helped design, I’ll spend more time exploring other things I enjoy. I’d travel, get to know people in more places, learn about their cultures and make more time for music. I will probably still build things, maybe even without AI, just for fun.</p>
+          </div>
+          <p id="forecast">My one-year forecast for <time datetime="2027-12">December 2027</time>. The percentages are my personal estimates.</p>
+        </section>
+        <footer><a class="back" href="./"><span aria-hidden="true">←</span> Philosophy</a></footer>
+      </div>
+    </div>
+  </article>
+</body>
+</html>

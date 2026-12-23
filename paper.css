@@ -113,6 +113,9 @@ img { display: block; height: auto; }
   border-bottom: 1px solid var(--rule);
 }
 .signature img { width: 132px; transform: translateX(-3%); }
+.philosophy { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; }
+.philosophy span { font: 1.4em/1 system-ui, sans-serif; transition: transform .25s; }
+.philosophy:hover span, .philosophy:focus-visible span { transform: translateX(4px); }
 .resume {
   border: 1px solid #32322fb8;
   border-radius: 6px;
