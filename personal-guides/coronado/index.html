@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#faf9f3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Ccircle cx='25' cy='25' r='23' fill='%2300675f'/%3E%3Cpath d='M14 27A11 11 0 0 1 36 27Z M8 30H42V33H8Z M15 36H35V38H15Z' fill='%23ffbd4b'/%3E%3C/svg%3E"><title>Coronado by bike · Christmas Day</title>
+<link rel="stylesheet" href="leaflet.css"><link rel="stylesheet" href="guide.css">
+<link rel="preload" as="font" type="font/woff2" href="dmsans.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fraunces.woff2" crossorigin>
+<script src="leaflet.js" defer></script><script src="routes.js" defer></script><script src="atlas.js" defer></script><script src="timeline.js" defer></script><script src="clockwise.js" defer></script><script src="guide.js" defer></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+<symbol id="bike" viewBox="0 0 24 24"><circle cx="5.3" cy="16.4" r="4"/><circle cx="18.7" cy="16.4" r="4"/><path d="m5.3 16.4 4-8 3 8h-7m7 0 4-8h-7m9.4 8-3.3-12h3.1m-12 1h4"/></symbol>
+<symbol id="tree" viewBox="0 0 24 24"><path d="m12 2 6.2 7.8h-3l4.8 5.3h-3.7l4.1 4.4H3.6l4.1-4.4H4l4.8-5.3h-3zM12 19.5v3"/></symbol>
+<symbol id="boat" viewBox="0 0 24 24"><path d="M5 12V6h14v6M9 6V3h6v3M5 18l-3-5 10-3 10 3-3 5m-7-7v6M2 20q2.5-2 5 0t5 0q2.5-2 5 0t5 0"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><path d="M2 17h20M5 21h14M6 17a6 6 0 0 1 12 0M12 7V3m7 7 2-2M5 10 3 8"/></symbol>
+<symbol id="warn" viewBox="0 0 24 24"><path d="M12 8v5m0 3v.2M10.6 3.8 1.9 19q-.8 1.6 1.2 1.6h17.8q2 0 1.2-1.6L13.4 3.8Q12 1.4 10.6 3.8Z"/></symbol>
+<symbol id="car" viewBox="0 0 24 24"><path d="M3 17v-5l2-1 2-6h10l2 6 2 1v5H3Zm2-6h14m-13 6v2H4v-2m16 0v2h-2v-2M6 14h2m8 0h2"/></symbol>
+<symbol id="fit-icon" viewBox="0 0 24 24"><path d="M9 4H4v5m16 0V4h-5M9 20H4v-5m16 0v5h-5"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="here" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M12 22S4 14 4 10a8 8 0 1 1 16 0c0 4-8 12-8 12Z"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+</svg>
+<header>
+ <div class="mast">
+  <a class="eyebrow back" href="../../#personal-guides">← Personal Guides</a>
+  <h1>Coronado by bike</h1>
+  <div class="date"><span>Fri, Dec 25, 2026</span><span><svg><use href="#sun"/></svg>Sunset 4:49 pm</span></div>
+ </div>
+ <img src="coast.svg" alt="" width="600" height="132">
+</header>
+<main>
+ <aside class="alert"><svg><use href="#warn"/></svg><div><strong>Dec 25, 2026 · Coastal flood warning until 3 pm.</strong> An advisory follows through Sunday at 2 pm. Save the long rides for another day. After 3, only ride the village if streets are dry and open. <a href="https://beta.weather.gov/forecast/county/06073/" target="_blank" rel="noopener">NWS alerts</a></div></aside>
+ <nav aria-label="Choose a ride" id="choices">
+  <button type="button" data-route="strand" aria-pressed="true"><svg><use href="#bike"/></svg><span>Silver Strand<small>21.2 mi<span> · No ferry</span></small></span></button>
+  <button type="button" data-route="village" aria-pressed="false"><svg><use href="#tree"/></svg><span>Village ride<small>3.3 mi<span> · Christmas</span></small></span></button>
+  <button type="button" data-route="bay" aria-pressed="false"><svg><use href="#boat"/></svg><span>Bay loop<small>~24 mi<span> · With ferry</span></small></span></button>
+ </nav>
+ <div id="variants" hidden>
+  <div class="pair" role="group" aria-label="Direction around the bay">
+   <button type="button" data-direction="first">Ferry first <small>Clockwise</small></button>
+   <button type="button" data-direction="last">Ferry last <small>Counterclockwise</small></button>
+  </div>
+  <div class="pair" role="group" aria-label="Connection at Imperial Beach">
+  <button type="button" data-variant="bay">Bikeway · Closure</button><button type="button" data-variant="road">SR-75 · Highway</button>
+  </div>
+  <div class="pair"><button id="ramp" type="button">Cays ramp</button><button id="compare" type="button">Closure &amp; crossing</button></div>
+ </div>
+ <div id="phoneNotice"></div>
+ <div class="layout">
+  <div class="viewer" id="viewer">
+   <div id="mapbox">
+    <div id="map" role="region" aria-label="Zoomable route map of Coronado with selectable stops"></div>
+    <div class="map-tools">
+     <button type="button" id="fit" aria-label="Show the whole route"><svg><use href="#fit-icon"/></svg>Full ride</button>
+     <button type="button" id="hereBtn" aria-label="Show my position once on the map" title="Show my position"><svg><use href="#here"/></svg></button>
+    </div>
+    <div id="msg" role="status" hidden></div>
+    <div id="legend"></div>
+   </div>
+   <section class="timeline" aria-label="Estimated trip progress">
+    <div class="readout"><label for="scrub">Trip timeline</label><span id="elapsed"></span></div>
+    <div class="rail" id="rail">
+     <output id="bubble" for="scrub"></output>
+     <input id="scrub" type="range" min="0" step="1" max="1" value="0" aria-label="Elapsed time along route" />
+    </div>
+    <div class="ends"><span id="begin"></span><span id="endTime"></span></div>
+    <div id="prediction"><i></i><span id="activity"></span></div>
+   </section>
+   <div class="cue">
+    <div id="cueBody" aria-live="polite"></div>
+    <div class="cueActions">
+     <a id="pinLink" target="_blank" rel="noopener"><svg><use href="#pin"/></svg>Map pin</a>
+     <div><button id="prev" type="button">Previous</button><button id="next" type="button" class="solid">Next stop</button></div>
+    </div>
+   </div>
+  </div>
+  <div class="guide">
+   <section id="intro"></section>
+   <section class="plan">
+    <h2>Plan your start</h2>
+    <div class="inputs"><label>Start · PT<input type="time" id="start" value="10:00"></label><label>Pace<select id="speed"><option value="8">8 mph</option><option selected value="10">10 mph</option><option value="12">12 mph</option><option value="14">14 mph</option><option value="16">16 mph</option></select></label>
+     <label>Breaks<select id="breaks"><option value="0">None</option><option value="15">15 min</option><option value="25">25 min</option><option value="30">30 min</option><option value="45">45 min</option><option value="60">60 min</option></select></label></div>
+    <div id="timeResult" aria-live="polite"></div>
+   </section>
+   <section id="park"></section>
+   <section class="steps"><div class="head"><h2>Stops &amp; arrivals</h2><a id="gpx" download>Save GPX</a></div>
+    <ol id="stops"></ol>
+    <p class="fine" id="note"></p>
+   </section>
+
+  </div>
+ </div>
+ <section id="after">
+  <div class="lights"><svg><use href="#tree"/></svg></div>
+  <div><div class="eyebrow">AFTER THE RIDE &nbsp; / &nbsp; 5–9 PM</div><h2>Christmas lights at the Del</h2><p>Pack up the bike first. The free show on Founders Lawn lasts ten minutes and runs every half hour. No reservation needed. Check access before heading to the hotel near the water.</p></div>
+  <div class="links"><a href="https://www.hoteldel.com/experiences/seasonal-highlights/lightshow-spectacular/" target="_blank" rel="noopener">Show details</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Hotel+del+Coronado+1500+Orange+Avenue+Coronado+CA" target="_blank" rel="noopener">Hotel location</a></div>
+ </section>
+ <footer>
+  <details><summary>Route sources &amp; map credits</summary>
+   <div id="sources"></div>
+   <p>Map and GPX traces adapted from <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> under <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a> via <a href="https://openfreemap.org/">OpenFreeMap</a> and <a href="https://openmaptiles.org/">OpenMapTiles</a> (December 2026). <a href="atlas.js">Map data</a> · <a href="routes.js">Route data</a> · <a href="leaflet-license.txt">Leaflet</a> · <a href="dmsans-license.txt">DM Sans</a> · <a href="fraunces-license.txt">Fraunces</a></p>
+  </details>
+  <span>Planned for December 25, 2026 · No live trail updates</span>
+ </footer>
+</main>
+<noscript>Enable JavaScript to see the routes and stops. The coastal flood warning lasts until 3 pm on Christmas Day. Postpone both long rides.</noscript>
+</body></html>

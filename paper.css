@@ -300,6 +300,14 @@ h1 {
   border-top: 1px solid var(--rule);
   padding-block: clamp(55px,6vw,95px);
 }
+
+#personal-guides h2 { padding-right: .5em; text-wrap: balance; }
+.ride-guide { display: block; max-width: 36em; font-size: clamp(17px,1.36vw,20px); }
+.ride-guide img { display: block; width: 100%; height: auto; margin-bottom: 1.25em; }
+.ride-guide h3 { display: flex; justify-content: space-between; align-items: center; font-size: 1.75em; color: var(--blue); }
+.ride-guide span { font: 1em/1 system-ui,sans-serif; transition: transform .2s; }
+.ride-guide:is(:hover,:focus-visible) span { transform: translateX(4px); }
+.ride-guide p { margin-top: .45em; line-height: 1.55; color: var(--quiet); }
 .bio, .positions { line-height: 1.6; font-size: clamp(17px,1.36vw,20px); }
 .mail { color: var(--blue); text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: 1px; }
 .mail:hover { text-decoration-thickness: 2px; }
@@ -508,3 +516,15 @@ footer { gap: 24px; flex-wrap: wrap; border-top: 1px solid var(--rule); padding-
 .fish .silhouette { width: 79%; left: 10.5%; transform: translateY(-47%) rotate(-10deg); }
 .bio h3 { font-size: 1.55em; }
 .bio p { margin-top: .4em; color: var(--quiet); }
+
+.mast-links { display: flex; align-items: center; gap: clamp(14px,3.4vw,48px); }
+.mast-links > a { display: inline-flex; align-items: center; min-height: 44px; }
+.mast-links > a:hover { color: var(--blue); }
+@media (max-width: 440px) {
+  .mast .signature img { width: clamp(72px,26vw,104px); height: auto; }
+  .mast-links { font-size: clamp(12px,3.55vw,14px); gap: 3.6vw; }
+  .mast-links .philosophy { gap: 5px; }
+}
+@media (max-width: 350px) {
+  .mast-links .philosophy span { display: none; }
+}
